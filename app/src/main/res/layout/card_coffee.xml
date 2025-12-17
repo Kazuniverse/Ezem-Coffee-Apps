@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/card"
+        android:layout_marginTop="65dp"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:layout_width="216dp"
+        android:layout_height="210dp"
+        android:backgroundTint="#196540"
+        android:outlineProvider="background"
+        android:outlineAmbientShadowColor="@color/white"
+        android:layout_marginHorizontal="15dp"
+        >
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:paddingHorizontal="10dp">
+
+            <TextView
+                android:id="@+id/title"
+                android:fontFamily="@font/poppins_bold"
+                android:singleLine="true"
+                android:layout_marginTop="80dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Mocha Mania"
+                android:textColor="@color/white"
+                android:textStyle="bold"
+                android:textSize="20sp"
+                />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/rating"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="6.9"
+                android:fontFamily="@font/poppins_bold"/>
+
+            <TextView
+                android:id="@+id/price"
+                android:fontFamily="@font/poppins_bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="$69.99"
+                android:textColor="@color/white"
+                android:textStyle="bold"
+                android:textSize="20sp"
+                />
+
+        </LinearLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+    <ImageView
+        app:layout_constraintTop_toTopOf="parent"
+        android:outlineAmbientShadowColor="@color/black"
+        android:id="@+id/image"
+        app:layout_constraintLeft_toLeftOf="@id/card"
+        app:layout_constraintRight_toRightOf="@id/card"
+        android:layout_width="150dp"
+        android:layout_height="150dp"
+        android:src="@drawable/mocha_mania"/>
+    
+</androidx.constraintlayout.widget.ConstraintLayout>
