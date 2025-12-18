@@ -1,6 +1,7 @@
 package com.example.ezemkofi
 
 import android.R
+import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.os.Bundle
@@ -19,6 +20,7 @@ import com.google.android.material.chip.Chip
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import org.json.JSONArray
+import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
 
@@ -31,18 +33,28 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        val shared = getSharedPreferences("token", MODE_PRIVATE)
+
         lifecycleScope.launch(Dispatchers.IO) {
             val urlCat = "http://192.168.100.161:5000/api/coffee-category"
+            val urlMe = "http://192.168.100.161:5000/api/me"
             val connCat = URL(urlCat).openConnection() as HttpURLConnection
+            val connMe = URL(urlMe).openConnection() as HttpURLConnection
+            connMe.requestMethod = "GET"
             connCat.requestMethod = "GET"
             val resCat = connCat.responseCode
+            val resMe = connMe.responseCode
+            connMe.setRequestProperty("Authorization", "Bearer ${shared.getString("token", "")}")
 
-            if (resCat == HttpURLConnection.HTTP_OK) {
+            if (resCat == HttpURLConnection.HTTP_OK && resMe == HttpURLConnection.HTTP_OK) {
                 val insCat = connCat.inputStream.bufferedReader().readText()
                 val categories = JSONArray(insCat)
+                val me = JSONObject(connMe.getInputStream().bufferedReader().readText())
 
                 runOnUiThread {
                     binding.cgCat.removeAllViews()
+
+                    binding.name.text = me.getString("fullName")
 
                     for (i in 0 until categories.length()) {
                         val category = categories.getJSONObject(i)
@@ -72,6 +84,10 @@ class MainActivity : AppCompatActivity() {
                 }
             }
         }
+        binding.ivSett.setOnClickListener {
+            startActivity(Intent(this, MainActivity2::class.java))
+        }
+
 
         getCoffee()
     }
@@ -79,9 +95,9 @@ class MainActivity : AppCompatActivity() {
     private fun getCoffee(categoryId: Int = 0) {
         lifecycleScope.launch (Dispatchers.IO) {
             val url = if (categoryId == 0) {
-                "http://192.168.100.88:5000/api/coffee"
+                "http://192.168.100.161:5000/api/coffee"
             } else {
-                "http://192.168.100.88:5000/api/coffee?coffeeCategoryID=${categoryId}"
+                "http://192.168.100.161:5000/api/coffee?coffeeCategoryID=${categoryId}"
             }
 
             val conn = URL(url).openConnection() as HttpURLConnection
